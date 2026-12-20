@@ -29,10 +29,18 @@ for (const label of choices) {
   option.addEventListener("click", () => displayCategory(label));
   filters.append(option);
 }
-window.addEventListener("hashchange", () => {
-  const product = products.find((item) => "#" + item.id === location.hash);
-  if (product?.hidden) {
-    displayCategory("Todos");
-    product.scrollIntoView();
+function revealProduct(hash) {
+  const product = products.find((item) => "#" + item.id === hash);
+  if (!product?.hidden) return;
+  displayCategory("Todos");
+  product.scrollIntoView();
+}
+
+// O mesmo destino pode ser escolhido novamente depois de trocar o filtro.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    revealProduct(link.hash);
   }
 });
+window.addEventListener("hashchange", () => revealProduct(location.hash));
