@@ -1,0 +1,82 @@
+.catalog-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+.catalog-filter__choice {
+  font: inherit;
+  background: transparent;
+  border: 1px solid #8e9c90;
+  border-radius: 30px;
+  padding: 10px 18px;
+  color: inherit;
+  cursor: pointer;
+}
+.catalog-filter__choice[aria-pressed="true"] {
+  background: #133c34;
+  color: #fff;
+}
+.product[hidden] {
+  display: none;
+}
+.product h3 {
+  overflow-wrap: anywhere;
+}
+.product a {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+.catalog-count {
+  letter-spacing: 0.04em;
+  font-size: 14px;
+}
+.hero__contact {
+  display: inline-block;
+  margin: 20px 18px;
+}
+.base__links {
+  display: grid;
+  gap: 12px;
+}
+.base__identity {
+  max-width: 300px;
+}
+.base__identity p {
+  color: #d0decf;
+}
+.base__contact {
+  font: clamp(26px, 3vw, 48px) Georgia;
+}
+.base__email {
+  display: block;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.base a:hover {
+  color: #f4c694;
+}
+.nav img {
+  height: auto;
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid #b05b34;
+  outline-offset: 5px;
+}
+@media (max-width: 500px) {
+  .base {
+    display: grid;
+    gap: 28px;
+    padding-block: 44px;
+  }
+  .catalog-filter__choice {
+    font-size: 14px;
+  }
+  .hero__contact {
+    margin-left: 12px;
+  }
+  .nav__toggle {
+    padding: 10px 0;
+  }
+}

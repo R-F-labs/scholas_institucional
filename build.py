@@ -1,0 +1,62 @@
+"""Monta o HTML estático. Não requer bibliotecas externas nem servidor de aplicação."""
+
+import json
+from html import escape
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent
+products = json.loads((ROOT / "products.json").read_text(encoding="utf8"))
+template = (ROOT / "page.tpl").read_text(encoding="utf8")
+for part in (ROOT / "sections").glob("*.html"):
+    template = template.replace("@" + part.stem, part.read_text(encoding="utf8"))
+
+cards = []
+items = []
+for i, product in enumerate(products, 1):
+    name, sector, description, category, slug = product
+    url = "https://scholas-ai.com.br/#" + slug
+    items.append({"@type": "ListItem", "position": i, "name": name, "url": url})
+    cards.append(f"""<article class="product" id="{slug}" data-category="{escape(category)}">
+  <small class="product__sector">{i:02} / {escape(sector)}</small>
+  <h3 class="product__name">{escape(name)}</h3>
+  <p class="product__summary">{escape(description)}</p>
+  <a class="product__contact" href="mailto:contato@scholas-ai.com.br?subject={quote(name)}" aria-label="Fale conosco sobre {escape(name)}">Fale conosco ↗</a>
+</article>""")
+schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Produtos Scholas",
+    "itemListElement": items,
+}
+page = template.replace("@cards", "\n".join(cards))
+page = page.replace(
+    "</head>",
+    '<script type="application/ld+json">'
+    + json.dumps(schema, ensure_ascii=False)
+    + "</script>\n</head>",
+)
+(ROOT / "index.html").write_text(page, encoding="utf8")
+
+# Pacote de publicação com uma lista explícita de arquivos públicos.
+from zipfile import ZIP_DEFLATED, ZipFile
+
+public = [
+    "index.html",
+    "robots.txt",
+    "sitemap.xml",
+    "assets/base.css",
+    "assets/sections.css",
+    "assets/catalog.css",
+    "assets/brand.svg",
+    "assets/brand-inverse.svg",
+    "assets/mark.svg",
+    "assets/apple-touch-icon.png",
+    "favicon.ico",
+    "assets/scholas.png",
+    "assets/menu.js",
+    "assets/catalog.js",
+]
+with ZipFile(ROOT / "scholas-web.zip", "w", compression=ZIP_DEFLATED) as bundle:
+    for path in public:
+        bundle.write(ROOT / path, path)
