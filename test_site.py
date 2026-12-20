@@ -46,9 +46,13 @@ def check_controls(page):
     page.evaluate("location.hash = 'produtos'")
     page.evaluate("location.hash = 'talos'")
     expect(page.locator("#talos")).to_be_in_viewport()
-    page.locator(".faq__item summary").first.click()
-    expect(page.locator(".faq__item p").first).to_be_visible()
-    page.locator(".faq__item summary").first.click()
+    items = page.locator(".faq__item")
+    expect(items).to_have_count(6)
+    for item in items.all():
+        item.locator("summary").click()
+        expect(item.locator("p")).to_be_visible()
+        item.locator("summary").click()
+        expect(item.locator("p")).to_be_hidden()
 
 
 def check_viewer(page):
