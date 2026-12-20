@@ -21,3 +21,9 @@ As imagens do Estadia e do ScholasAI vêm das capturas de teste e de demonstraç
 Execute `python build.py` e depois `python test_site.py` dentro desta pasta. Apenas os testes dependem do Playwright para Python e de um navegador Chromium. Para usar o Edge instalado, defina `$env:BROWSER_CHANNEL = "msedge"` no PowerShell antes de rodar os testes.
 
 O teste abre o ZIP em uma pasta temporária e verifica os arquivos, as imagens, os destinos dos links, o layout em 15 dimensões, os filtros, o menu, a rolagem e a galeria com teclado e toque emulado.
+
+## GitHub Pages
+
+A cada push na branch `main`, o workflow `.github/workflows/pages.yml` gera e publica apenas o conteúdo de `scholas-web.zip`. O endereço recebido do Pages em `PAGES_BASE_URL` é usado no pacote para o link canônico, metadados sociais, dados estruturados, robots.txt e sitemap.xml. O build local sem essa variável mantém o domínio institucional original.
+
+Endereço provisório [Scholas no GitHub Pages](https://r-f-labs.github.io/scholas_institucional/).

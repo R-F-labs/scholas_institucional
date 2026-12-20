@@ -1,6 +1,7 @@
 """Monta o HTML estático. Não requer bibliotecas externas nem servidor de aplicação."""
 
 import json
+import os
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -85,6 +86,11 @@ public = [
     *images,
     "assets/catalog.js",
 ]
+# Apenas o pacote do Pages usa o endereço da implantação, incluindo o subdiretório.
+base_url = os.environ.get("PAGES_BASE_URL", "https://scholas-ai.com.br").rstrip("/") + "/"
 with ZipFile(ROOT / "scholas-web.zip", "w", compression=ZIP_DEFLATED) as bundle:
     for path in public:
-        bundle.writestr(ZipInfo(path), (ROOT / path).read_bytes(), compress_type=ZIP_DEFLATED)
+        content = (ROOT / path).read_bytes()
+        if path in ("index.html", "robots.txt", "sitemap.xml"):
+            content = content.replace(b"https://scholas-ai.com.br/", base_url.encode("utf8"))
+        bundle.writestr(ZipInfo(path), content, compress_type=ZIP_DEFLATED)
