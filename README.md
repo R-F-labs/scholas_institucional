@@ -12,7 +12,7 @@ Para refazer a imagem social, abra social.html no navegador com área de 1200 ×
 
 ## Catálogo e imagens
 
-Cada identificador de products.json tem uma entrada em details.json com o público, três exemplos de uso e as legendas. As legendas seguem a ordem das imagens 1.webp, 2.webp e 3.webp em `assets/products/<identificador>/`. A primeira imagem ocupa a largura do mosaico. O banner também usa a primeira do Saber+ e a terceira do Talos.
+Cada identificador de products.json tem uma entrada em details.json com o público, três exemplos de uso e as legendas. As legendas seguem a ordem das imagens 1.webp, 2.webp e 3.webp em `assets/products/<identificador>/`. A primeira imagem ocupa a largura do mosaico.
 
 As imagens do Estadia e do ScholasAI vêm das capturas de teste e de demonstração dos projetos. As demais mostram páginas ou componentes renderizados localmente com dados de exemplo. Ao atualizar as telas, confira a presença de dados pessoais, credenciais, preços e informações internas antes de gerar o pacote.
 

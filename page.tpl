@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="Scholas | Software brasileiro para educação, gestão e indústria">
+  <meta property="og:title" content="Scholas | Software para educação, gestão e indústria">
   <meta property="og:site_name" content="Scholas">
   <meta property="og:url" content="https://scholas-ai.com.br/">
   <meta property="og:locale" content="pt_BR">
@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://scholas-ai.com.br/assets/scholas.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Scholas. Software brasileiro da sala de aula ao chão de fábrica.">
+  <meta property="og:image:alt" content="Scholas. Software para escolas e empresas.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/sections.css">
