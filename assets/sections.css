@@ -175,7 +175,7 @@
 }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__item summary::after { content: "+"; color: #a54223; }
-.faq__item[open] summary::after { content: "âˆ’"; }
+.faq__item[open] summary::after { content: "\2212"; }
 .faq__item p { margin-top: 0; }
 .contact { background: #a54223; color: #fffaf1; }
 .contact h2 { max-width: 19ch; text-wrap: balance; }
@@ -185,4 +185,17 @@
   .faq { grid-template-columns: 1fr; gap: 0; }
   .faq, .contact { padding-block: 54px; }
   .nav__links { font-size: 15px; }
+}
+
+.nav img { height: auto; display: block; }
+.base__links { display: grid; gap: 12px; }
+.base__identity { max-width: 300px; }
+.base__identity p { color: #d0decf; }
+.base__contact { font: clamp(26px, 3vw, 48px) Georgia; }
+.base__email { display: block; margin-top: 18px; overflow-wrap: anywhere; }
+.base a:hover { color: #f4c694; }
+:focus-visible { outline: 3px solid #b05b34; outline-offset: 5px; }
+@media (max-width: 500px) {
+  .base { display: grid; gap: 28px; padding-block: 44px; }
+  .nav__toggle { padding: 10px 0; }
 }

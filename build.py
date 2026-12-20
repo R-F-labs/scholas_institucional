@@ -12,6 +12,7 @@ for part in (ROOT / "sections").glob("*.html"):
     template = template.replace("@" + part.stem, part.read_text(encoding="utf8"))
 
 details = json.loads((ROOT / "details.json").read_text(encoding="utf8"))
+images = []
 shortcuts = []
 cards = []
 items = []
@@ -22,6 +23,15 @@ for i, product in enumerate(products, 1):
     info = details[slug]
     features = "".join(f"<li>{escape(text)}</li>" for text in info["features"])
     shortcuts.append(f'<a class="portfolio__link" href="#{slug}">{escape(name)} ↓</a>')
+    tiles = []
+    for number, caption in enumerate(info["screens"], 1):
+        path = f"assets/products/{slug}/{number}.webp"
+        images.append(path)
+        tiles.append(f"""    <a class="gallery__tile" href="{path}" aria-label="Ampliar {escape(name)} · {escape(caption)}">
+      <img class="gallery__image" src="{path}" loading="lazy" decoding="async" alt="{escape(caption)}">
+      <span class="gallery__expand" aria-hidden="true">＋</span>
+    </a>""")
+    mosaic = "\n".join(tiles)
     cards.append(f"""<article class="product" id="{slug}" data-category="{escape(category)}">
   <div class="product__copy">
     <small class="product__sector">{i:02} / {escape(sector)}</small>
@@ -32,6 +42,10 @@ for i, product in enumerate(products, 1):
     <a class="product__contact" href="mailto:contato@scholas-ai.com.br?subject={quote(name)}" aria-label="Fale conosco sobre {escape(name)}">Fale conosco ↗</a>
     <a class="product__back" href="#produtos">Catálogo ↑</a>
   </div>
+  <figure class="gallery" data-name="{escape(name)}">
+{mosaic}
+    <figcaption class="gallery__caption">Telas de demonstração · Selecione uma imagem para ampliar</figcaption>
+  </figure>
 </article>""")
 schema = {
     "@context": "https://schema.org",
@@ -65,6 +79,9 @@ public = [
     "favicon.ico",
     "assets/scholas.png",
     "assets/menu.js",
+    "assets/gallery.css",
+    "assets/gallery.js",
+    *images,
     "assets/catalog.js",
 ]
 with ZipFile(ROOT / "scholas-web.zip", "w", compression=ZIP_DEFLATED) as bundle:

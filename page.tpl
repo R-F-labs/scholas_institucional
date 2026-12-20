@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/sections.css">
   <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script defer src="assets/gallery.js"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -47,5 +49,6 @@
     @faq
   </main>
   @footer
+  @viewer
 </body>
 </html>

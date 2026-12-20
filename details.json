@@ -5,6 +5,11 @@
       "Acompanhe novas matrículas, ocupação das turmas e frequência no painel da direção.",
       "Receba pedidos de pré-matrícula com os dados do aluno e do responsável.",
       "Com o módulo financeiro, emita cobranças por Pix ou boleto e concilie pagamentos via Asaas."
+    ],
+    "screens": [
+      "Indicadores de matrículas, frequência e finanças",
+      "Pré-matrícula do aluno e dados do responsável",
+      "Regras de cobrança e vencimentos"
     ]
   },
   "scholas-privado": {
@@ -13,6 +18,11 @@
       "Simule uma situação cotidiana, como pedir um café em outro idioma.",
       "Peça ajuda em português, ouça a correção e pratique a frase de novo.",
       "Consulte o progresso nas missões e identifique alunos que precisam de acompanhamento."
+    ],
+    "screens": [
+      "Missões diárias e progresso no idioma",
+      "Conversa em inglês com apoio de áudio",
+      "Painel pedagógico da escola"
     ]
   },
   "scholas-al": {
@@ -21,6 +31,11 @@
       "Organize atividades semanais de idiomas no contexto da rede de Alagoas.",
       "Compare participação e oportunidades de prática oral entre escolas.",
       "Acompanhe a preparação para programas de mobilidade por habilidade, da leitura à conversação."
+    ],
+    "screens": [
+      "Condições de acesso e participação por escola",
+      "Preparação para mobilidade internacional",
+      "Indicadores do piloto de conversação"
     ]
   },
   "tributo360": {
@@ -29,6 +44,11 @@
       "Selecione a empresa e confira o histórico de processamento dos XMLs.",
       "Identifique produtos com divergências na classificação fiscal por NCM.",
       "Simule cenários da reforma tributária com os documentos importados ou valores informados pela equipe."
+    ],
+    "screens": [
+      "Visão geral de empresas, documentos e processamentos",
+      "Análise tributária e classificação de risco",
+      "Simulador da reforma tributária"
     ]
   },
   "estoqvia": {
@@ -37,6 +57,11 @@
       "Consulte o saldo físico, as reservas e os itens abaixo do estoque mínimo por unidade.",
       "Registre vendas no balcão e confira o dinheiro esperado na gaveta.",
       "Faça suprimentos, sangrias e o fechamento de cada caixa."
+    ],
+    "screens": [
+      "Saldos, reservas e custo por produto",
+      "Resumo de vendas e estoque da loja",
+      "Movimentações e conferência de caixa"
     ]
   },
   "velomail": {
@@ -45,6 +70,11 @@
       "Monte e-mails em blocos e reutilize o mesmo modelo com dados de cada destinatário.",
       "Teste um envio transacional e consulte o exemplo de integração com a API.",
       "Combine remetente, lista e modelo para acompanhar os resultados de uma campanha."
+    ],
+    "screens": [
+      "Editor de e-mails por blocos",
+      "Criação de campanha para uma lista de contatos",
+      "Envio de teste e exemplo de integração com a API"
     ]
   },
   "estadia": {
@@ -53,6 +83,11 @@
       "Consulte reservas e disponibilidade antes de confirmar uma estadia.",
       "Na saída do hóspede, crie uma tarefa de limpeza por quarto e defina a prioridade.",
       "Compare ocupação, diária média e receita por quarto disponível no período."
+    ],
+    "screens": [
+      "Reservas e disponibilidade de quartos",
+      "Desempenho da hospedagem por período",
+      "Distribuição e prioridade das tarefas de limpeza"
     ]
   },
   "talos": {
@@ -61,6 +96,11 @@
       "Compare o volume produzido com a meta por máquina e turno.",
       "Veja quanto tempo cada equipamento passou operando ou parado.",
       "Cruze a justificativa do operador com os registros disponíveis para investigar as causas das paradas."
+    ],
+    "screens": [
+      "Produção, disponibilidade e qualidade por turno",
+      "Comparativo de produção por máquina",
+      "Duração e motivos das paradas"
     ]
   },
   "vendopet": {
@@ -69,6 +109,11 @@
       "Cadastre espécie, raça, idade, cidade e forma de contato na ficha do animal.",
       "Publique um anúncio gratuito por sete dias ou escolha pacotes de 15, 30 ou 90 dias.",
       "Confira quantos anúncios podem ficar ativos ao mesmo tempo antes de fechar o pedido."
+    ],
+    "screens": [
+      "Criação de conta de anunciante",
+      "Ficha do animal e localização",
+      "Pacotes e períodos de publicação"
     ]
   }
 }
