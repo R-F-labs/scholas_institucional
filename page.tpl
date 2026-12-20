@@ -24,6 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/sections.css">
+  <link rel="stylesheet" href="assets/outsourcing.css">
   <link rel="stylesheet" href="assets/catalog.css">
   <link rel="stylesheet" href="assets/gallery.css">
   <link rel="stylesheet" href="assets/motion.css">
@@ -47,6 +48,7 @@
     @hero
     @products
     @about
+    @outsourcing
     @faq
   </main>
   @footer

@@ -72,6 +72,8 @@ public = [
     "sitemap.xml",
     "assets/base.css",
     "assets/sections.css",
+    "assets/outsourcing.css",
+    *sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "assets/tech").glob("*.svg")),
     "assets/catalog.css",
     "assets/brand.svg",
     "assets/brand-inverse.svg",
