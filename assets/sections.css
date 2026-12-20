@@ -31,26 +31,6 @@
   color: transparent;
   filter: drop-shadow(1vw 1vw #133c34);
 }
-.catalog {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 36px;
-}
-.product {
-  border-top: 1px solid;
-  padding: 24px 0;
-  display: flex;
-  flex-direction: column;
-}
-.product a {
-  margin-top: auto;
-}
-.product p {
-  margin-top: 0;
-}
-#produtos {
-  background: #e6e6da;
-}
 .base {
   color: white;
   background: #133c34;
@@ -139,9 +119,6 @@
   text-decoration: underline;
 }
 @media (min-width: 1450px) {
-  .catalog {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .hero__art {
     font-size: min(42vw, 680px);
   }

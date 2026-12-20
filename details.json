@@ -1,0 +1,74 @@
+{
+  "saber-mais": {
+    "audience": "Direção, secretaria e financeiro escolar",
+    "features": [
+      "Acompanhe novas matrículas, ocupação das turmas e frequência no painel da direção.",
+      "Receba pedidos de pré-matrícula com os dados do aluno e do responsável.",
+      "Com o módulo financeiro, emita cobranças por Pix ou boleto e concilie pagamentos via Asaas."
+    ]
+  },
+  "scholas-privado": {
+    "audience": "Escolas de idiomas, tutores e estudantes",
+    "features": [
+      "Simule uma situação cotidiana, como pedir um café em outro idioma.",
+      "Peça ajuda em português, ouça a correção e pratique a frase de novo.",
+      "Consulte o progresso nas missões e identifique alunos que precisam de acompanhamento."
+    ]
+  },
+  "scholas-al": {
+    "audience": "Gestores regionais, escolas e professores",
+    "features": [
+      "Organize atividades semanais de idiomas no contexto da rede de Alagoas.",
+      "Compare participação e oportunidades de prática oral entre escolas.",
+      "Acompanhe a preparação para programas de mobilidade por habilidade, da leitura à conversação."
+    ]
+  },
+  "tributo360": {
+    "audience": "Escritórios contábeis e equipes fiscais",
+    "features": [
+      "Selecione a empresa e confira o histórico de processamento dos XMLs.",
+      "Identifique produtos com divergências na classificação fiscal por NCM.",
+      "Simule cenários da reforma tributária com os documentos importados ou valores informados pela equipe."
+    ]
+  },
+  "estoqvia": {
+    "audience": "Lojistas, operadores de caixa e estoquistas",
+    "features": [
+      "Consulte o saldo físico, as reservas e os itens abaixo do estoque mínimo por unidade.",
+      "Registre vendas no balcão e confira o dinheiro esperado na gaveta.",
+      "Faça suprimentos, sangrias e o fechamento de cada caixa."
+    ]
+  },
+  "velomail": {
+    "audience": "Desenvolvedores e equipes de comunicação",
+    "features": [
+      "Monte e-mails em blocos e reutilize o mesmo modelo com dados de cada destinatário.",
+      "Teste um envio transacional e consulte o exemplo de integração com a API.",
+      "Combine remetente, lista e modelo para acompanhar os resultados de uma campanha."
+    ]
+  },
+  "estadia": {
+    "audience": "Hotéis, pousadas e equipes de recepção",
+    "features": [
+      "Consulte reservas e disponibilidade antes de confirmar uma estadia.",
+      "Na saída do hóspede, crie uma tarefa de limpeza por quarto e defina a prioridade.",
+      "Compare ocupação, diária média e receita por quarto disponível no período."
+    ]
+  },
+  "talos": {
+    "audience": "Supervisão de produção e manutenção",
+    "features": [
+      "Compare o volume produzido com a meta por máquina e turno.",
+      "Veja quanto tempo cada equipamento passou operando ou parado.",
+      "Cruze a justificativa do operador com os registros disponíveis para investigar as causas das paradas."
+    ]
+  },
+  "vendopet": {
+    "audience": "Criadores e anunciantes do mercado pet",
+    "features": [
+      "Cadastre espécie, raça, idade, cidade e forma de contato na ficha do animal.",
+      "Publique um anúncio gratuito por sete dias ou escolha pacotes de 15, 30 ou 90 dias.",
+      "Confira quantos anúncios podem ficar ativos ao mesmo tempo antes de fechar o pedido."
+    ]
+  }
+}

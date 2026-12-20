@@ -1,9 +1,11 @@
-.catalog-filter {
+.portfolio { background: #efeee5; padding-bottom: 0; }
+.portfolio__bar, .portfolio__index, .catalog-filter {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
-  margin: 28px 0;
+  align-items: center;
+  gap: 8px;
 }
+.portfolio__bar { justify-content: space-between; }
 .catalog-filter__choice {
   font: inherit;
   background: transparent;
@@ -13,70 +15,46 @@
   color: inherit;
   cursor: pointer;
 }
-.catalog-filter__choice[aria-pressed="true"] {
-  background: #133c34;
-  color: #fff;
+.catalog-filter__choice:hover { border-color: currentColor; }
+.catalog-filter__choice[aria-pressed="true"] { background: #133c34; color: #fff; }
+.catalog-count { margin: 0; font-size: 14px; }
+.portfolio__index { margin: 20px 0 32px; gap: 0 24px; }
+.portfolio__link { font-size: 15px; padding-block: 12px; text-decoration: none; }
+.portfolio__link:hover { text-decoration: underline; }
+.product {
+  border-top: 1px solid #bcbfb2;
+  padding-block: clamp(42px, 5vw, 84px);
 }
-.product[hidden] {
-  display: none;
-}
-.product h3 {
+.product__copy { max-width: 52ch; }
+.product__name {
+  font-size: clamp(39px, 4.2vw, 72px);
+  text-wrap: balance;
   overflow-wrap: anywhere;
+  margin: 18px 0 12px;
 }
-.product a {
-  font-weight: 600;
-  text-decoration-thickness: 1px;
+.product__sector { color: #a54223; text-transform: uppercase; font-weight: bold; }
+.product__audience { font-weight: bold; font-size: 15px; margin: 0; }
+.product__summary { margin: 24px 0; font-size: clamp(17px, 1.3vw, 20px); }
+.product__features {
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  margin: 0 0 24px;
 }
-.catalog-count {
-  letter-spacing: 0.04em;
-  font-size: 14px;
-}
-.hero__contact {
-  display: inline-block;
-  margin: 20px 18px;
-}
-.base__links {
-  display: grid;
+.product__features li {
+  border-top: 1px solid #d0d2c6;
+  padding: 12px 0;
+  display: flex;
   gap: 12px;
 }
-.base__identity {
-  max-width: 300px;
-}
-.base__identity p {
-  color: #d0decf;
-}
-.base__contact {
-  font: clamp(26px, 3vw, 48px) Georgia;
-}
-.base__email {
-  display: block;
-  margin-top: 18px;
-  overflow-wrap: anywhere;
-}
-.base a:hover {
-  color: #f4c694;
-}
-.nav img {
-  height: auto;
-  display: block;
-}
-:focus-visible {
-  outline: 3px solid #b05b34;
-  outline-offset: 5px;
-}
-@media (max-width: 500px) {
-  .base {
-    display: grid;
-    gap: 28px;
-    padding-block: 44px;
-  }
-  .catalog-filter__choice {
-    font-size: 14px;
-  }
-  .hero__contact {
-    margin-left: 12px;
-  }
-  .nav__toggle {
-    padding: 10px 0;
-  }
+.product__features li::before { content: "↳"; color: #a54223; }
+.product__contact, .product__back { display: inline-block; padding-block: 12px; }
+.product__contact { font-weight: 600; text-decoration-thickness: 1px; }
+.product__back { margin-left: 18px; font-size: 14px; text-decoration: none; }
+@media (max-width: 660px) {
+  .catalog-filter__choice { font-size: 14px; padding: 10px 14px; min-height: 44px; }
+  .catalog-count { margin-top: 10px; }
+  .portfolio__index { column-gap: 16px; }
+  .portfolio__link { font-size: 14px; }
+  .portfolio { padding-top: 54px; }
 }

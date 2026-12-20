@@ -12,9 +12,12 @@ function displayCategory(label) {
   for (const product of products) {
     product.hidden = label !== "Todos" && product.dataset.category !== label;
   }
+  for (const link of document.querySelectorAll(".portfolio__link")) {
+    link.hidden = document.getElementById(link.hash.slice(1)).hidden;
+  }
   const shown = products.filter((product) => !product.hidden).length;
   document.querySelector(".catalog-count").textContent =
-    shown + " de " + products.length;
+    shown + " de " + products.length + " produtos";
 }
 
 for (const label of choices) {

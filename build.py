@@ -11,17 +11,27 @@ template = (ROOT / "page.tpl").read_text(encoding="utf8")
 for part in (ROOT / "sections").glob("*.html"):
     template = template.replace("@" + part.stem, part.read_text(encoding="utf8"))
 
+details = json.loads((ROOT / "details.json").read_text(encoding="utf8"))
+shortcuts = []
 cards = []
 items = []
 for i, product in enumerate(products, 1):
     name, sector, description, category, slug = product
     url = "https://scholas-ai.com.br/#" + slug
     items.append({"@type": "ListItem", "position": i, "name": name, "url": url})
+    info = details[slug]
+    features = "".join(f"<li>{escape(text)}</li>" for text in info["features"])
+    shortcuts.append(f'<a class="portfolio__link" href="#{slug}">{escape(name)} ↓</a>')
     cards.append(f"""<article class="product" id="{slug}" data-category="{escape(category)}">
-  <small class="product__sector">{i:02} / {escape(sector)}</small>
-  <h3 class="product__name">{escape(name)}</h3>
-  <p class="product__summary">{escape(description)}</p>
-  <a class="product__contact" href="mailto:contato@scholas-ai.com.br?subject={quote(name)}" aria-label="Fale conosco sobre {escape(name)}">Fale conosco ↗</a>
+  <div class="product__copy">
+    <small class="product__sector">{i:02} / {escape(sector)}</small>
+    <h3 class="product__name">{escape(name)}</h3>
+    <p class="product__audience">{escape(info["audience"])}</p>
+    <p class="product__summary">{escape(description)}</p>
+    <ul class="product__features">{features}</ul>
+    <a class="product__contact" href="mailto:contato@scholas-ai.com.br?subject={quote(name)}" aria-label="Fale conosco sobre {escape(name)}">Fale conosco ↗</a>
+    <a class="product__back" href="#produtos">Catálogo ↑</a>
+  </div>
 </article>""")
 schema = {
     "@context": "https://schema.org",
@@ -29,7 +39,7 @@ schema = {
     "name": "Produtos Scholas",
     "itemListElement": items,
 }
-page = template.replace("@cards", "\n".join(cards))
+page = template.replace("@shortcuts", "\n".join(shortcuts)).replace("@cards", "\n".join(cards))
 page = page.replace(
     "</head>",
     '<script type="application/ld+json">'
