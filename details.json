@@ -12,7 +12,7 @@
       "Regras de cobrança e vencimentos"
     ]
   },
-  "scholas-privado": {
+  "scholasai": {
     "audience": "Escolas de idiomas, tutores e estudantes",
     "features": [
       "Simule uma situação cotidiana, como pedir um café em outro idioma.",
@@ -23,19 +23,6 @@
       "Missões diárias e progresso no idioma",
       "Conversa em inglês com apoio de áudio",
       "Painel pedagógico da escola"
-    ]
-  },
-  "scholas-al": {
-    "audience": "Gestores regionais, escolas e professores",
-    "features": [
-      "Organize atividades semanais de idiomas no contexto da rede de Alagoas.",
-      "Compare participação e oportunidades de prática oral entre escolas.",
-      "Acompanhe a preparação para programas de mobilidade por habilidade, da leitura à conversação."
-    ],
-    "screens": [
-      "Condições de acesso e participação por escola",
-      "Preparação para mobilidade internacional",
-      "Indicadores do piloto de conversação"
     ]
   },
   "tributo360": {

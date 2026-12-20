@@ -18,8 +18,8 @@ SIZES = [
 def check_layout(page, width, height):
     page.set_viewport_size({"width": width, "height": height})
     assert page.evaluate("document.body.scrollWidth <= innerWidth"), width
-    assert page.locator(".product:visible").count() == 9
-    assert page.locator(".gallery__tile").count() == 27
+    assert page.locator(".product:visible").count() == 8
+    assert page.locator(".gallery__tile").count() == 24
     assert page.locator(".nav__toggle").is_visible() == (width <= 740)
     assert page.evaluate("""() => [...document.querySelectorAll(
       '.product, .gallery, .hero, .base, .nav, .portfolio__index, .faq, .contact'
@@ -37,7 +37,7 @@ def check_controls(page):
         page.locator('.nav__links [href="#produtos"]').click()
         expect(page.locator(".nav__links")).to_be_hidden()
     for name, count in [("Gestão", 4), ("Comunicação", 1), ("Mercado pet", 1),
-                        ("Educação", 3), ("Todos", 9)]:
+                        ("Educação", 2), ("Todos", 8)]:
         page.get_by_role("button", name=name, exact=True).click()
         expect(page.locator(".product:visible")).to_have_count(count)
         expect(page.locator(".portfolio__link:visible")).to_have_count(count)

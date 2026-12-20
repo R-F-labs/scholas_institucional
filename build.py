@@ -53,7 +53,7 @@ schema = {
     "name": "Produtos Scholas",
     "itemListElement": items,
 }
-page = template.replace("@shortcuts", "\n".join(shortcuts)).replace("@cards", "\n".join(cards))
+page = template.replace("@count", str(len(products))).replace("@shortcuts", "\n".join(shortcuts)).replace("@cards", "\n".join(cards))
 page = page.replace(
     "</head>",
     '<script type="application/ld+json">'

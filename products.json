@@ -1,7 +1,6 @@
 [
   ["Saber+","Educação básica","Da matrícula ao boletim, organize turmas, chamadas e notas. Integre o financeiro e o portal das famílias conforme o plano da escola.","Educação","saber-mais"],
-  ["ScholasAI Privado","Idiomas","Dê aos alunos mais tempo de conversação por texto e áudio. O tutor acompanha o vocabulário e adapta a prática ao nível de cada estudante.","Educação","scholas-privado"],
-  ["ScholasAI AL","Rede pública","Acompanhe a prática de idiomas nas escolas de Alagoas. A gestão regional pode comparar a participação entre unidades e planejar ações de apoio.","Educação","scholas-al"],
+  ["ScholasAI","Idiomas","Dê aos alunos mais tempo de conversação por texto e áudio. O tutor acompanha o vocabulário e adapta a prática ao nível de cada estudante.","Educação","scholasai"],
   ["Tributo360","Fiscal","Reúna documentos fiscais de várias empresas, transforme arquivos XML em planilhas e organize a análise tributária do escritório.","Gestão","tributo360"],
   ["Estoqvia","Comércio","Registre vendas, acompanhe o caixa e controle o estoque da loja. No plano PRO, receba também pedidos da vitrine online e organize entregas.","Gestão","estoqvia"],
   ["VeloMail","Comunicação","Envie avisos automáticos por SMTP ou API, crie modelos de e-mail e acompanhe campanhas em um só painel.","Comunicação","velomail"],
