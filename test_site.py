@@ -56,6 +56,13 @@ def check_viewer(page):
     link.click()
     dialog = page.locator(".viewer")
     expect(dialog).to_be_visible()
+    assert dialog.evaluate("""dialog => [...dialog.querySelectorAll('button')].every(button => {
+      const rect = button.getBoundingClientRect();
+      const icon = button.querySelector('svg').getBoundingClientRect();
+      return Math.abs(rect.left + rect.right - icon.left - icon.right) < 1 &&
+        Math.abs(rect.top + rect.bottom - icon.top - icon.bottom) < 1;
+    })""")
+    assert dialog.evaluate("e => getComputedStyle(e).transitionDuration === '0s'")
     expect(dialog.locator("img")).to_have_attribute("alt", link.locator("img").get_attribute("alt"))
     page.keyboard.press("ArrowLeft")
     expect(dialog.locator("img")).to_have_attribute("src", page.locator(".gallery__tile").nth(2).evaluate("a=>a.href"))
@@ -119,11 +126,20 @@ def main():
             touch.locator(".hero__actions .cta").tap()
             expect(touch.locator(".portfolio__bar")).to_be_in_viewport()
             touch.wait_for_function("Math.abs(document.querySelector('#produtos').getBoundingClientRect().top - 16) < 2", timeout=4000)
+            touch.evaluate("""() => {
+              window.fades = [];
+              document.querySelector('.viewer').addEventListener('transitionrun', event => {
+                if (event.target.matches('.viewer') && !event.pseudoElement && event.propertyName === 'opacity')
+                  window.fades.push(event.target.classList.contains('viewer--closing') ? 'out' : 'in');
+              });
+            }""")
             touch.locator(".gallery__tile").first.tap()
+            touch.wait_for_function("window.fades[0] === 'in' && getComputedStyle(document.querySelector('.viewer')).opacity === '1'", timeout=3000)
             touch.locator('[data-action="next"]').tap()
             expect(touch.locator(".viewer__caption")).to_contain_text("2 / 3")
             touch.locator('[data-action="close"]').tap()
             expect(touch.locator(".viewer")).to_be_hidden()
+            assert touch.evaluate("window.fades") == ["in", "out"]
             faq = touch.locator(".faq__item").first
             faq.locator("summary").tap()
             expect(faq.locator("p")).to_be_in_viewport()
