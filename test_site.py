@@ -1,0 +1,123 @@
+"""Testa o pacote de publicação sem servidor e sem conexões externas."""
+
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parent
+SIZES = [
+    (320, 640), (360, 800), (390, 844), (430, 932), (667, 375),
+    (740, 900), (741, 900), (768, 1024), (844, 390), (960, 800),
+    (961, 800), (1024, 768), (1280, 720), (1440, 900), (1920, 1080),
+]
+
+
+def check_layout(page, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    assert page.evaluate("document.body.scrollWidth <= innerWidth"), width
+    assert page.locator(".product:visible").count() == 9
+    assert page.locator(".gallery__tile").count() == 27
+    assert page.locator(".nav__toggle").is_visible() == (width <= 740)
+    assert page.evaluate("""() => [...document.querySelectorAll(
+      '.product, .gallery, .hero, .base, .nav, .portfolio__index, .faq, .contact'
+    )].every(el => el.scrollWidth <= el.clientWidth + 1)"""), width
+    print(f"{width} x {height} OK")
+
+
+def check_controls(page):
+    if page.locator(".nav__toggle").is_visible():
+        page.locator(".nav__toggle").click()
+        expect(page.locator(".nav__links")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator(".nav__toggle")).to_be_focused()
+        page.locator(".nav__toggle").click()
+        page.locator('.nav__links [href="#produtos"]').click()
+        expect(page.locator(".nav__links")).to_be_hidden()
+    for name, count in [("Gestão", 4), ("Comunicação", 1), ("Mercado pet", 1),
+                        ("Educação", 3), ("Todos", 9)]:
+        page.get_by_role("button", name=name, exact=True).click()
+        expect(page.locator(".product:visible")).to_have_count(count)
+        expect(page.locator(".portfolio__link:visible")).to_have_count(count)
+    page.locator('.portfolio__link[href="#talos"]').click()
+    page.get_by_role("button", name="Educação").click()
+    page.locator(".hero__preview--industry").click()
+    expect(page.locator("#talos")).to_be_in_viewport()
+    page.locator(".faq__item summary").first.click()
+    expect(page.locator(".faq__item p").first).to_be_visible()
+    page.locator(".faq__item summary").first.click()
+
+
+def check_viewer(page):
+    link = page.locator(".gallery__tile").first
+    link.click()
+    dialog = page.locator(".viewer")
+    expect(dialog).to_be_visible()
+    expect(dialog.locator("img")).to_have_attribute("alt", link.locator("img").get_attribute("alt"))
+    page.keyboard.press("ArrowLeft")
+    expect(dialog.locator("img")).to_have_attribute("src", page.locator(".gallery__tile").nth(2).evaluate("a=>a.href"))
+    dialog.locator('[data-action="next"]').click()
+    expect(dialog.locator(".viewer__caption")).to_contain_text("1 / 3")
+    dialog.locator('[data-action="zoom"]').click()
+    assert dialog.locator(".viewer__frame").evaluate("e=>e.scrollWidth > e.clientWidth")
+    assert dialog.evaluate("e=>e.scrollWidth <= e.clientWidth")
+    dialog.locator('[data-action="zoom"]').click()
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    expect(link).to_be_focused()
+
+
+def main():
+    with TemporaryDirectory() as directory, ZipFile(ROOT / "scholas-web.zip") as bundle:
+        assert not bundle.testzip()
+        for file in bundle.namelist():
+            assert bundle.read(file) == (ROOT / file).read_bytes()
+        bundle.extractall(directory)
+        url = (Path(directory) / "index.html").as_uri()
+        with sync_playwright() as engine:
+            browser = engine.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"))
+            page = browser.new_page(reduced_motion="reduce")
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("requestfailed", lambda request: errors.append(request.url))
+            page.route("http**", lambda route: route.abort())
+            page.goto(url)
+            page.set_default_timeout(4000)
+            assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
+            page.evaluate("""async () => Promise.all(Array.from(document.querySelectorAll("img[src]"), img => {
+              img.loading = 'eager';
+              return img.decode();
+            }))""")
+            assert page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
+                .every(a => !a.hash || document.getElementById(a.hash.slice(1)))""")
+            for width, height in SIZES:
+                check_layout(page, width, height)
+                if width in (320, 390, 667, 768, 1024, 1440):
+                    check_controls(page)
+                    check_viewer(page)
+            page.emulate_media(reduced_motion="no-preference")
+            assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "smooth"
+            assert not errors, errors
+            touch = browser.new_page(
+                is_mobile=True, has_touch=True, viewport={"width": 390, "height": 844}
+            )
+            touch.route("http**", lambda route: route.abort())
+            touch.on("pageerror", lambda error: errors.append(str(error)))
+            touch.goto(url)
+            touch.locator(".hero__actions .cta").tap()
+            expect(touch.locator(".portfolio__bar")).to_be_in_viewport()
+            touch.wait_for_function("Math.abs(document.querySelector('#produtos').getBoundingClientRect().top - 16) < 2", timeout=4000)
+            touch.locator(".gallery__tile").first.tap()
+            touch.locator('[data-action="next"]').tap()
+            expect(touch.locator(".viewer__caption")).to_contain_text("2 / 3")
+            touch.locator('[data-action="close"]').tap()
+            expect(touch.locator(".viewer")).to_be_hidden()
+            assert not errors, errors
+            browser.close()
+        print("Navegação, filtros, imagens, zoom, teclado e movimento reduzido OK")
+
+
+if __name__ == "__main__":
+    main()
