@@ -65,6 +65,7 @@ def check_viewer(page):
     assert dialog.evaluate("e => getComputedStyle(e).transitionDuration === '0s'")
     expect(dialog.locator("img")).to_have_attribute("alt", link.locator("img").get_attribute("alt"))
     page.keyboard.press("ArrowLeft")
+    expect(dialog.locator(".viewer__image--outgoing")).to_have_count(0)
     expect(dialog.locator("img")).to_have_attribute("src", page.locator(".gallery__tile").nth(2).evaluate("a=>a.href"))
     dialog.locator('[data-action="next"]').click()
     expect(dialog.locator(".viewer__caption")).to_contain_text("1 / 3")
@@ -84,7 +85,9 @@ def main():
         for term in ("scholas-al", "scholasai al", "privado", "atlas", "chão de fábrica"):
             assert term not in html
         assert html.count('id="scholasai"') == 1
-        assert html.count("mailto:contato@scholas-ai.com.br?subject=") == 8
+        assert html.count("mailto:contato@scholas-ai.com.br?subject=") == 9
+        assert html.count('class="stack__tile"') == 13
+        assert "scholas 2027. todos os direitos reservados." in html
         for file in bundle.namelist():
             assert bundle.read(file) == (ROOT / file).read_bytes()
         bundle.extractall(directory)
@@ -136,6 +139,17 @@ def main():
             touch.locator(".gallery__tile").first.tap()
             touch.wait_for_function("window.fades[0] === 'in' && getComputedStyle(document.querySelector('.viewer')).opacity === '1'", timeout=3000)
             touch.locator('[data-action="next"]').tap()
+            touch.wait_for_function("""() => {
+              const old = document.querySelector('.viewer__image--outgoing');
+              if (!old) return false;
+              const opacity = Number(getComputedStyle(old).opacity);
+              const next = document.querySelector('.viewer__image:not(.viewer__image--outgoing)');
+              return opacity > 0 && opacity < 1 && next.naturalWidth > 0 &&
+                old.getBoundingClientRect().top === next.getBoundingClientRect().top;
+            }""", timeout=3000)
+            touch.keyboard.press("ArrowRight")
+            touch.keyboard.press("ArrowLeft")
+            expect(touch.locator(".viewer__frame img")).to_have_count(1)
             expect(touch.locator(".viewer__caption")).to_contain_text("2 / 3")
             touch.locator('[data-action="close"]').tap()
             expect(touch.locator(".viewer")).to_be_hidden()
