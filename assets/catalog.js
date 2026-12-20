@@ -17,7 +17,7 @@ function displayCategory(label) {
   }
   const shown = products.filter((product) => !product.hidden).length;
   document.querySelector(".catalog-count").textContent =
-    shown + " de " + products.length + " produtos";
+    shown + (shown === 1 ? " produto" : " produtos");
 }
 
 for (const label of choices) {

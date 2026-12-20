@@ -22,7 +22,7 @@ for i, product in enumerate(products, 1):
     items.append({"@type": "ListItem", "position": i, "name": name, "url": url})
     info = details[slug]
     features = "".join(f"<li>{escape(text)}</li>" for text in info["features"])
-    shortcuts.append(f'<a class="portfolio__link" href="#{slug}">{escape(name)} ↓</a>')
+    shortcuts.append(f'<a class="portfolio__link" href="#{slug}"><span>{escape(sector)}</span>{escape(name)}</a>')
     tiles = []
     for number, caption in enumerate(info["screens"], 1):
         path = f"assets/products/{slug}/{number}.webp"
@@ -79,6 +79,7 @@ public = [
     "favicon.ico",
     "assets/scholas.png",
     "assets/menu.js",
+    "assets/motion.css",
     "assets/gallery.css",
     "assets/gallery.js",
     *images,

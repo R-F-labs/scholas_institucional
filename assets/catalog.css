@@ -1,5 +1,5 @@
 .portfolio { background: #efeee5; padding-bottom: 0; }
-.portfolio__bar, .portfolio__index, .catalog-filter {
+.portfolio__bar, .catalog-filter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,9 +18,37 @@
 .catalog-filter__choice:hover { border-color: currentColor; }
 .catalog-filter__choice[aria-pressed="true"] { background: #133c34; color: #fff; }
 .catalog-count { margin: 0; font-size: 14px; }
-.portfolio__index { margin: 20px 0 32px; gap: 0 24px; }
-.portfolio__link { font-size: 15px; padding-block: 12px; text-decoration: none; }
-.portfolio__link:hover { text-decoration: underline; }
+.portfolio h2 { margin-top: 0; }
+.portfolio__index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 36px 52px;
+  gap: 0 2.5vw;
+}
+.portfolio__link:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 0;
+  border-top: 1px solid #bcbfb2;
+  font: clamp(24px, 2.3vw, 38px)/1.2 Georgia;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+.portfolio__link span {
+  font: 13px/1.5 Arial;
+  letter-spacing: .015em;
+  color: #50685f;
+}
+.portfolio__link:is(:hover, :focus-visible) {
+  border-color: #a54223;
+  color: #a54223;
+  padding-left: 8px;
+}
+@media (max-width: 800px) {
+  .portfolio__index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5vw; }
+  .portfolio__link:not([hidden]) { padding-block: 16px; font-size: clamp(21px, 5vw, 28px); }
+}
 .product {
   border-top: 1px solid #bcbfb2;
   padding-block: clamp(42px, 5vw, 84px);
@@ -54,7 +82,5 @@
 @media (max-width: 660px) {
   .catalog-filter__choice { font-size: 14px; padding: 10px 14px; min-height: 44px; }
   .catalog-count { margin-top: 10px; }
-  .portfolio__index { column-gap: 16px; }
-  .portfolio__link { font-size: 14px; }
   .portfolio { padding-top: 54px; }
 }

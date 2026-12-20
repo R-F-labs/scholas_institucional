@@ -31,19 +31,6 @@
   .nav img {
     width: clamp(96px, 30vw, 135px);
   }
-  .nav__toggle {
-    display: block;
-    border: none;
-    background: none;
-  }
-  .nav__links {
-    width: 100%;
-    order: 5;
-    display: none;
-  }
-  .nav__links--open {
-    display: flex;
-  }
   .nav .cta {
     font-size: 13px;
     padding: 10px;
@@ -94,9 +81,7 @@
   text-decoration: none;
   padding-block: 10px;
 }
-.nav__links a:hover {
-  text-decoration: underline;
-}
+
 @media (max-width: 740px) {
   .about {
     grid-template-columns: 1fr;
@@ -149,7 +134,7 @@
 }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__item summary::after { content: "+"; color: #a54223; }
-.faq__item[open] summary::after { content: "\2212"; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
 .faq__item p { margin-top: 0; }
 .contact { background: #a54223; color: #fffaf1; }
 .contact h2 { max-width: 19ch; text-wrap: balance; }
@@ -171,7 +156,7 @@
 :focus-visible { outline: 3px solid #b05b34; outline-offset: 5px; }
 @media (max-width: 500px) {
   .base { display: grid; gap: 28px; padding-block: 44px; }
-  .nav__toggle { padding: 10px 0; }
+
 }
 
 .hero { padding-block: clamp(52px, 5vw, 100px); }

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/sections.css">
   <link rel="stylesheet" href="assets/catalog.css">
   <link rel="stylesheet" href="assets/gallery.css">
+  <link rel="stylesheet" href="assets/motion.css">
   <script defer src="assets/gallery.js"></script>
   <script type="application/ld+json">
     {

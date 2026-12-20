@@ -73,6 +73,11 @@ def check_viewer(page):
 def main():
     with TemporaryDirectory() as directory, ZipFile(ROOT / "scholas-web.zip") as bundle:
         assert not bundle.testzip()
+        html = bundle.read("index.html").decode("utf8").lower()
+        for term in ("scholas-al", "scholasai al", "privado", "atlas", "chão de fábrica"):
+            assert term not in html
+        assert html.count('id="scholasai"') == 1
+        assert html.count("mailto:contato@scholas-ai.com.br?subject=") == 8
         for file in bundle.namelist():
             assert bundle.read(file) == (ROOT / file).read_bytes()
         bundle.extractall(directory)
@@ -107,6 +112,10 @@ def main():
             touch.route("http**", lambda route: route.abort())
             touch.on("pageerror", lambda error: errors.append(str(error)))
             touch.goto(url)
+            touch.locator(".nav__toggle").tap()
+            expect(touch.locator(".nav__links")).to_be_visible()
+            touch.locator(".nav__toggle").tap()
+            expect(touch.locator(".nav__links")).to_be_hidden()
             touch.locator(".hero__actions .cta").tap()
             expect(touch.locator(".portfolio__bar")).to_be_in_viewport()
             touch.wait_for_function("Math.abs(document.querySelector('#produtos').getBoundingClientRect().top - 16) < 2", timeout=4000)
@@ -115,6 +124,11 @@ def main():
             expect(touch.locator(".viewer__caption")).to_contain_text("2 / 3")
             touch.locator('[data-action="close"]').tap()
             expect(touch.locator(".viewer")).to_be_hidden()
+            faq = touch.locator(".faq__item").first
+            faq.locator("summary").tap()
+            expect(faq.locator("p")).to_be_in_viewport()
+            faq.locator("summary").tap()
+            expect(faq.locator("p")).to_be_hidden()
             assert not errors, errors
             browser.close()
         print("Navegação, filtros, imagens, zoom, teclado e movimento reduzido OK")

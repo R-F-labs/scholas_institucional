@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/sections.css">
   <link rel="stylesheet" href="assets/catalog.css">
   <link rel="stylesheet" href="assets/gallery.css">
+  <link rel="stylesheet" href="assets/motion.css">
   <script defer src="assets/gallery.js"></script>
   <script type="application/ld+json">
     {
@@ -44,10 +45,10 @@
   <a class="skip" href="#conteudo">Ir ao conteúdo</a>
   <header class="nav">
   <a href="#" aria-label="Scholas, início"><img src="assets/brand.svg" width="171" height="36" alt="Scholas"></a>
-  <button class="nav__toggle" aria-controls="links" aria-expanded="false">
-    Menu
+  <button class="nav__toggle" aria-controls="links" aria-expanded="false" aria-label="Abrir menu">
+    <span aria-hidden="true"></span>
   </button>
-  <nav class="nav__links" id="links">
+  <nav class="nav__links" id="links" aria-label="Principal">
     <a href="#produtos">Produtos</a>
     <a href="#sobre">Sobre nós</a>
     <a href="#duvidas">Dúvidas</a>
@@ -72,20 +73,19 @@
 </section>
 
     <section class="portfolio" id="produtos" aria-labelledby="catalog-title">
-  <small>PORTFÓLIO SCHOLAS</small>
   <h2 id="catalog-title">Nossos produtos</h2>
   <div class="portfolio__bar">
     <div class="catalog-filter" role="group" aria-label="Filtrar por área"></div>
-    <p class="catalog-count" aria-live="polite">8 de 8 produtos</p>
+    <p class="catalog-count" aria-live="polite">8 produtos</p>
   </div>
-  <nav class="portfolio__index" aria-label="Ir ao produto"><a class="portfolio__link" href="#saber-mais">Saber+ ↓</a>
-<a class="portfolio__link" href="#scholasai">ScholasAI ↓</a>
-<a class="portfolio__link" href="#tributo360">Tributo360 ↓</a>
-<a class="portfolio__link" href="#estoqvia">Estoqvia ↓</a>
-<a class="portfolio__link" href="#velomail">VeloMail ↓</a>
-<a class="portfolio__link" href="#estadia">Estadia ↓</a>
-<a class="portfolio__link" href="#talos">Talos ↓</a>
-<a class="portfolio__link" href="#vendopet">VendoPet ↓</a></nav>
+  <nav class="portfolio__index" aria-label="Ir ao produto"><a class="portfolio__link" href="#saber-mais"><span>Educação básica</span>Saber+</a>
+<a class="portfolio__link" href="#scholasai"><span>Idiomas</span>ScholasAI</a>
+<a class="portfolio__link" href="#tributo360"><span>Fiscal</span>Tributo360</a>
+<a class="portfolio__link" href="#estoqvia"><span>Comércio</span>Estoqvia</a>
+<a class="portfolio__link" href="#velomail"><span>Comunicação</span>VeloMail</a>
+<a class="portfolio__link" href="#estadia"><span>Hotelaria</span>Estadia</a>
+<a class="portfolio__link" href="#talos"><span>Indústria</span>Talos</a>
+<a class="portfolio__link" href="#vendopet"><span>Mercado pet</span>VendoPet</a></nav>
   <div class="catalog"><article class="product" id="saber-mais" data-category="Educação">
   <div class="product__copy">
     <small class="product__sector">01 / Educação básica</small>
