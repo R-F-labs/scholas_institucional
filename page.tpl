@@ -44,6 +44,7 @@
     @hero
     @products
     @about
+    @faq
   </main>
   @footer
 </body>

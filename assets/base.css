@@ -47,3 +47,13 @@ small {
   background: #a54223;
   color: white;
 }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:target { scroll-margin-block-start: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+header, section, footer {
+  padding-inline: max(6vw, (100vw - 1440px) / 2);
+}

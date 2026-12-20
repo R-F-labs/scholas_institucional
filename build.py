@@ -39,7 +39,7 @@ page = page.replace(
 (ROOT / "index.html").write_text(page, encoding="utf8")
 
 # Pacote de publicação com uma lista explícita de arquivos públicos.
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 public = [
     "index.html",
@@ -59,4 +59,4 @@ public = [
 ]
 with ZipFile(ROOT / "scholas-web.zip", "w", compression=ZIP_DEFLATED) as bundle:
     for path in public:
-        bundle.write(ROOT / path, path)
+        bundle.writestr(ZipInfo(path), (ROOT / path).read_bytes(), compress_type=ZIP_DEFLATED)
