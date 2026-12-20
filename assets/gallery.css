@@ -84,20 +84,48 @@ html:has(.viewer[open]) { overflow: hidden; }
   gap: 12px;
   padding: 10px 18px;
 }
-.viewer__bar strong { font: 25px Georgia; }
+.viewer__bar strong { margin-right: auto; font: 25px Georgia; }
 .viewer__caption { text-align: center; font-size: 15px; flex: 1; }
 .viewer__button {
   background: #133c34;
   color: #fff;
   border: none;
   border-radius: 50%;
-  font: 23px Arial;
+  display: grid;
+  place-items: center;
+  padding: 0;
   width: 44px;
   height: 44px;
   flex: none;
   cursor: pointer;
 }
-.viewer__button:hover { background: #a54223; }
+.viewer__button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.viewer__button[aria-pressed="true"] .viewer__plus { display: none; }
+.viewer__button[aria-pressed] { background: #e3e5db; color: #133c34; }
+@media (hover: hover) {
+  .viewer__button:hover { background: #a54223; color: white; }
+}
+.viewer__button:active { background: #a54223; color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open], .viewer[open]::backdrop {
+    transition: opacity .22s ease-out;
+  }
+  @starting-style {
+    .viewer[open], .viewer[open]::backdrop { opacity: 0; }
+  }
+  .viewer.viewer--closing, .viewer.viewer--closing::backdrop {
+    opacity: 0;
+    transition: opacity .16s ease-in;
+  }
+}
 .viewer__frame {
   overflow: auto;
   background: #e3e5db;

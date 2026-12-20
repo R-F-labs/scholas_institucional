@@ -360,16 +360,24 @@
   <div class="viewer__panel">
     <div class="viewer__bar">
       <strong id="screen-heading"></strong>
-      <button type="button" class="viewer__button" data-action="close" autofocus aria-label="Fechar galeria">×</button>
+      <button type="button" class="viewer__button" data-action="zoom" aria-label="Ampliar imagem" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="viewer__plus" d="M12 5v14"/></svg>
+      </button>
+      <button type="button" class="viewer__button" data-action="close" autofocus aria-label="Fechar galeria">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
     <div class="viewer__frame" tabindex="0" aria-label="Imagem ampliada">
       <img class="viewer__image" alt="">
     </div>
     <div class="viewer__controls">
-      <button type="button" class="viewer__button" data-action="prev" aria-label="Imagem anterior">←</button>
+      <button type="button" class="viewer__button" data-action="prev" aria-label="Imagem anterior">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></svg>
+      </button>
       <span class="viewer__caption" aria-live="polite"></span>
-      <button type="button" class="viewer__button" data-action="next" aria-label="Próxima imagem">→</button>
-      <button type="button" class="viewer__button" data-action="zoom" aria-label="Ampliar imagem" aria-pressed="false">＋</button>
+      <button type="button" class="viewer__button" data-action="next" aria-label="Próxima imagem">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7"/></svg>
+      </button>
     </div>
   </div>
 </dialog>

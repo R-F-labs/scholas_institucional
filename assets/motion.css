@@ -83,7 +83,7 @@
   .faq__item[open]::details-content { height: auto; opacity: 1; }
   @media (hover: hover) {
     .gallery__tile:hover .gallery__image { transform: scale(1.035); }
-    .cta:hover, .catalog-filter__choice:hover, .viewer__button:hover {
+    .cta:hover, .catalog-filter__choice:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 14px #133c341c;
     }

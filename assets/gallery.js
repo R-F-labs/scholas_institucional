@@ -8,7 +8,6 @@ let current = 0;
 function setZoom(active) {
   frame.classList.toggle("viewer__frame--zoom", active);
   zoom.setAttribute("aria-pressed", active);
-  zoom.textContent = active ? "−" : "＋";
   frame.scrollTo(0, 0);
 }
 
@@ -38,9 +37,24 @@ if (typeof viewer.showModal === "function") {
   }
 }
 
+async function closeViewer() {
+  if (!viewer.open || viewer.classList.contains("viewer--closing")) return;
+  viewer.classList.add("viewer--closing");
+  const transitions = viewer.getAnimations?.() ?? [];
+  await Promise.allSettled(transitions.map((animation) => animation.finished));
+  viewer.close();
+  viewer.classList.remove("viewer--closing");
+}
+
+viewer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeViewer();
+});
+
 viewer.addEventListener("click", (event) => {
-  const action = event.target.dataset.action;
-  if (event.target === viewer || action === "close") viewer.close();
+  if (viewer.classList.contains("viewer--closing")) return;
+  const action = event.target.closest("[data-action]")?.dataset.action;
+  if (event.target === viewer || action === "close") return closeViewer();
   if (action === "prev") showSlide(current - 1);
   if (action === "next") showSlide(current + 1);
   if (action === "zoom" || event.target === image) {
